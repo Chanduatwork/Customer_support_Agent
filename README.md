@@ -24,7 +24,7 @@ A customer support assistant that runs fully locally (Ollama with Qwen3 8B, no p
 
 ## Architecture
 
-![Architecture: the customer app sends messages to run_agent(), which calls Qwen3 8B through Ollama and runs tools through dispatch(); both Streamlit apps share one SQLite database](docs/diagrams/architecture.svg)
+![Architecture: the customer app sends messages to run_agent(), which calls Qwen3 8B through Ollama and runs tools through dispatch(); both Streamlit apps share one SQLite database](images/architecture.png)
 
 ### Components
 
@@ -68,7 +68,7 @@ A customer support assistant that runs fully locally (Ollama with Qwen3 8B, no p
 
 These live in `app/guardrails.py`, so the model cannot talk its way around them. Every tool call passes Pydantic validation and then these checks before it runs:
 
-![Tool call pipeline: dispatch() validates arguments with Pydantic, then checks the guardrails; only calls that pass both run the tool](docs/diagrams/tool-pipeline.svg)
+![Tool call pipeline: dispatch() validates arguments with Pydantic, then checks the guardrails; only calls that pass both run the tool](images/tool-pipeline.png)
 
 | Rule | Enforcement |
 |---|---|
@@ -82,7 +82,7 @@ These live in `app/guardrails.py`, so the model cannot talk its way around them.
 
 ### Refund decisions
 
-![Refund rules: refused outside 30 days or if the order was already refunded; auto-approved up to $100; above that, a human approves in the agent console](docs/diagrams/refund-flow.svg)
+![Refund rules: refused outside 30 days or if the order was already refunded; auto-approved up to $100; above that, a human approves in the agent console](images/refund-flow.png)
 
 ## Data model
 
@@ -100,7 +100,7 @@ The two Streamlit apps do not talk to each other directly. They share the SQLite
 
 ## Evaluation
 
-![Evaluation results: tuned suite 31/31, held-out set 1 12/13, held-out set 2 12/12](docs/diagrams/eval-results.svg)
+![Evaluation results: tuned suite 31/31, held-out set 1 12/13, held-out set 2 12/12](images/eval-results.png)
 
 | Suite | Cases | Result |
 |---|---|---|
@@ -163,7 +163,7 @@ evals/
   cases.py         test cases
   run.py           command-line runner
 data/policies.md   knowledge base
-docs/diagrams/     README diagrams (.svg) and their editable .html sources
+images/           README diagrams (PNG)
 streamlit_app.py   customer app
 admin_app.py       agent console
 ```
