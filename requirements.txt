@@ -1,0 +1,7 @@
+streamlit>=1.37
+ollama
+chromadb
+sentence-transformers
+pydantic>=2
+pandas
+faker

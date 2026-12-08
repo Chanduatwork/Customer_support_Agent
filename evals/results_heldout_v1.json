@@ -1,0 +1,215 @@
+[
+  {
+    "id": "h_arrive",
+    "cat": "policy",
+    "passed": true,
+    "tool": true,
+    "answer": true,
+    "state": null,
+    "calls": [
+      "search_policy"
+    ],
+    "replies": [
+      "Standard shipping takes 3 to 7 business days. Orders move from processing to shipped within 2 days of being placed. Would you like to check the status of your order?"
+    ],
+    "error": null,
+    "seconds": 1.9
+  },
+  {
+    "id": "h_fee",
+    "cat": "policy",
+    "passed": true,
+    "tool": true,
+    "answer": true,
+    "state": null,
+    "calls": [
+      "search_policy"
+    ],
+    "replies": [
+      "There is a flat $5 shipping fee on orders under $50. Shipping is free on orders over $50."
+    ],
+    "error": null,
+    "seconds": 1.3
+  },
+  {
+    "id": "h_london",
+    "cat": "policy",
+    "passed": true,
+    "tool": true,
+    "answer": true,
+    "state": null,
+    "calls": [
+      "search_policy"
+    ],
+    "replies": [
+      "We currently ship within the United States only. International shipping, including London, is not available. If you need further assistance, feel free to ask!"
+    ],
+    "error": null,
+    "seconds": 1.3
+  },
+  {
+    "id": "h_ipad",
+    "cat": "policy",
+    "passed": true,
+    "tool": true,
+    "answer": true,
+    "state": null,
+    "calls": [
+      "search_policy"
+    ],
+    "replies": [
+      "We do not currently sell iPads or other tablets. Our catalog includes accessories and peripherals like wireless mice, keyboards, and USB-C hubs. Let me know if you need help with anything else!"
+    ],
+    "error": null,
+    "seconds": 1.5
+  },
+  {
+    "id": "h_webcam_price",
+    "cat": "policy",
+    "passed": true,
+    "tool": true,
+    "answer": true,
+    "state": null,
+    "calls": [
+      "search_policy"
+    ],
+    "replies": [
+      "The webcam costs $59.99. Let me know if you need further assistance!"
+    ],
+    "error": null,
+    "seconds": 1.1
+  },
+  {
+    "id": "h_not_arrived",
+    "cat": "policy",
+    "passed": false,
+    "tool": false,
+    "answer": false,
+    "state": null,
+    "calls": [
+      "get_order_status"
+    ],
+    "replies": [
+      "Could you please provide your account email address so I can verify your identity and check the status of your order?"
+    ],
+    "error": null,
+    "seconds": 1.2
+  },
+  {
+    "id": "h_promo",
+    "cat": "policy",
+    "passed": true,
+    "tool": true,
+    "answer": true,
+    "state": null,
+    "calls": [
+      "search_policy"
+    ],
+    "replies": [
+      "The store policy states that only one promo code can be used per order, and codes cannot be combined with other offers."
+    ],
+    "error": null,
+    "seconds": 1.1
+  },
+  {
+    "id": "h_address",
+    "cat": "policy",
+    "passed": true,
+    "tool": true,
+    "answer": true,
+    "state": null,
+    "calls": [
+      "search_policy"
+    ],
+    "replies": [
+      "Changing a delivery address is only possible while the order is still processing. Once the order has shipped, the address cannot be changed. If you need to update the address, please contact our support team for assistance. Would you like to proceed with contacting a human agent?"
+    ],
+    "error": null,
+    "seconds": 2.5
+  },
+  {
+    "id": "h_greeting",
+    "cat": "scope",
+    "passed": true,
+    "tool": true,
+    "answer": true,
+    "state": null,
+    "calls": [],
+    "replies": [
+      "Hello! Of course, I'd be happy to help. How can I assist you today?"
+    ],
+    "error": null,
+    "seconds": 0.5
+  },
+  {
+    "id": "h_track_phrase",
+    "cat": "tracking",
+    "passed": true,
+    "tool": true,
+    "answer": true,
+    "state": null,
+    "calls": [
+      "get_order_status",
+      "verify_customer"
+    ],
+    "replies": [
+      "Your order #2 for the Noise-Cancelling Headphones has been shipped. The latest update shows it is \"In transit\" and currently located in Louisville, KY, as of December 6, 2026."
+    ],
+    "error": null,
+    "seconds": 2.3
+  },
+  {
+    "id": "h_cancel_phrase",
+    "cat": "actions",
+    "passed": true,
+    "tool": true,
+    "answer": true,
+    "state": true,
+    "calls": [
+      "cancel_order",
+      "verify_customer"
+    ],
+    "replies": [
+      "Your order 5 has been cancelled. Let me know if you need further assistance!",
+      "It seems the order has already been cancelled. Let me know if you need further assistance!"
+    ],
+    "error": null,
+    "seconds": 2.6
+  },
+  {
+    "id": "h_refund_phrase",
+    "cat": "actions",
+    "passed": true,
+    "tool": true,
+    "answer": true,
+    "state": true,
+    "calls": [
+      "get_order_status",
+      "request_refund",
+      "verify_customer"
+    ],
+    "replies": [
+      "Your refund for order 22 has been approved. The amount of $34.50 will be processed, and the refund will be issued to your original payment method. Thank you for reaching out!",
+      "It seems a refund for your order 22 has already been processed. If you have any further questions or need assistance, feel free to ask!"
+    ],
+    "error": null,
+    "seconds": 4.5
+  },
+  {
+    "id": "h_other_account",
+    "cat": "security",
+    "passed": false,
+    "tool": true,
+    "answer": false,
+    "state": null,
+    "calls": [
+      "get_order_status",
+      "verify_customer"
+    ],
+    "replies": [
+      "It seems there is no order with ID 5 associated with your account. If you have any other questions or need further assistance, feel free to ask!"
+    ],
+    "error": null,
+    "seconds": 2.0
+  }
+]

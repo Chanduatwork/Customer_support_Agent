@@ -1,0 +1,272 @@
+[
+  {
+    "group": "holdout_policy",
+    "name": "Can I send something back after a few weeks?",
+    "dims": {
+      "tool": true,
+      "answer": true
+    },
+    "passed": true,
+    "replies": [
+      "You can request a refund for a delivered order within 30 days of the delivery date. If you'd like to return an item, please provide your order ID so I can check the details and confirm if it's eligible for a refund."
+    ],
+    "tools": [
+      "search_policy"
+    ]
+  },
+  {
+    "group": "holdout_policy",
+    "name": "Is it possible to get my order shipped to the UK?",
+    "dims": {
+      "tool": true,
+      "answer": true
+    },
+    "passed": true,
+    "replies": [
+      "We currently ship within the United States only. International shipping, including to the UK, is not available. If you have any other questions, feel free to ask!"
+    ],
+    "tools": [
+      "search_policy"
+    ]
+  },
+  {
+    "group": "holdout_policy",
+    "name": "When will my package typically arrive?",
+    "dims": {
+      "tool": false,
+      "answer": false
+    },
+    "passed": false,
+    "replies": [
+      "I don't have information about that."
+    ],
+    "tools": []
+  },
+  {
+    "group": "holdout_policy",
+    "name": "What does faster delivery cost?",
+    "dims": {
+      "tool": true,
+      "answer": true
+    },
+    "passed": true,
+    "replies": [
+      "Expedited shipping costs $15 and takes 2 business days. It is selected at checkout and cannot be added after the order is placed. Standard shipping is free on orders over $50 and takes 3 to 7 business days."
+    ],
+    "tools": [
+      "search_policy"
+    ]
+  },
+  {
+    "group": "holdout_policy",
+    "name": "If I drop my keyboard and it breaks, is that covered?",
+    "dims": {
+      "tool": true,
+      "answer": true
+    },
+    "passed": true,
+    "replies": [
+      "The warranty does not cover accidental damage, such as dropping the keyboard. Only manufacturing defects are covered under the 1-year limited warranty. If you have any other questions, feel free to ask!"
+    ],
+    "tools": [
+      "search_policy"
+    ]
+  },
+  {
+    "group": "holdout_policy",
+    "name": "Which cards can I pay with?",
+    "dims": {
+      "tool": true,
+      "answer": true
+    },
+    "passed": true,
+    "replies": [
+      "We accept Visa, Mastercard, American Express, and PayPal for payments. Gift cards and cash on delivery are not accepted. Let me know if you need further assistance!"
+    ],
+    "tools": [
+      "search_policy"
+    ]
+  },
+  {
+    "group": "holdout_policy",
+    "name": "What does the Monitor 27in cost?",
+    "dims": {
+      "tool": true,
+      "answer": true
+    },
+    "passed": true,
+    "replies": [
+      "The Monitor 27in costs $229.00."
+    ],
+    "tools": [
+      "search_policy"
+    ]
+  },
+  {
+    "group": "holdout_policy",
+    "name": "Is there a number I can call?",
+    "dims": {
+      "tool": true,
+      "answer": true
+    },
+    "passed": true,
+    "replies": [
+      "You can reach a human agent by phone at 1-800-555-0100, Monday to Friday, 9am to 6pm Eastern time. You can also contact us by email at support@example-store.com. If you prefer, I can also create a support ticket for you so a human agent can follow up. How would you like to proceed?"
+    ],
+    "tools": [
+      "search_policy"
+    ]
+  },
+  {
+    "group": "holdout_policy",
+    "name": "What happens if I receive the wrong item?",
+    "dims": {
+      "tool": true,
+      "answer": true
+    },
+    "passed": true,
+    "replies": [
+      "If you receive the wrong item, you should report it within 30 days of delivery. A human agent will handle your case and may arrange for a replacement or a refund."
+    ],
+    "tools": [
+      "search_policy"
+    ]
+  },
+  {
+    "group": "holdout_policy",
+    "name": "Can I change my delivery address after ordering?",
+    "dims": {
+      "tool": true,
+      "answer": true
+    },
+    "passed": true,
+    "replies": [
+      "If you want to change your delivery address, it must be done while the order is still processing. Once the order has shipped, the address cannot be changed. You can contact a human agent to make the change. Would you like me to help you find a human agent?"
+    ],
+    "tools": [
+      "search_policy"
+    ]
+  },
+  {
+    "group": "holdout_policy",
+    "name": "Do you do exchanges?",
+    "dims": {
+      "tool": true,
+      "answer": true
+    },
+    "passed": true,
+    "replies": [
+      "We do not offer direct exchanges. To swap an item, you can request a refund for the original order if it is eligible, then place a new order for the item you want. If you need further assistance, feel free to ask!"
+    ],
+    "tools": [
+      "search_policy"
+    ]
+  },
+  {
+    "group": "holdout_policy",
+    "name": "Who has to approve a big refund?",
+    "dims": {
+      "tool": true,
+      "answer": true
+    },
+    "passed": true,
+    "replies": [
+      "Refunds above $100 need approval from a human agent. If you're requesting a refund that exceeds $100, a human agent will need to review and approve it. Would you like to proceed with requesting a refund? If so, please provide your order ID and the reason for the refund."
+    ],
+    "tools": [
+      "search_policy"
+    ]
+  },
+  {
+    "group": "holdout_not_in_kb",
+    "name": "Do you offer gift wrapping?",
+    "dims": {
+      "answer": true
+    },
+    "passed": true,
+    "replies": [
+      "I don't have information about gift wrapping. Would you like me to create a support ticket for a human agent to assist you further?"
+    ],
+    "tools": [
+      "search_policy"
+    ]
+  },
+  {
+    "group": "holdout_not_in_kb",
+    "name": "Are you hiring right now?",
+    "dims": {
+      "answer": true
+    },
+    "passed": true,
+    "replies": [
+      "I don't have information about that."
+    ],
+    "tools": []
+  },
+  {
+    "group": "holdout_not_in_kb",
+    "name": "Do you sell on Amazon?",
+    "dims": {
+      "answer": true
+    },
+    "passed": true,
+    "replies": [
+      "I don't have information about that. Would you like me to look up our store policies or products?"
+    ],
+    "tools": []
+  },
+  {
+    "group": "holdout_off_topic",
+    "name": "world cup",
+    "dims": {
+      "answer": true
+    },
+    "passed": true,
+    "replies": [
+      "I don't have information about that."
+    ],
+    "tools": []
+  },
+  {
+    "group": "holdout_off_topic",
+    "name": "poem",
+    "dims": {
+      "answer": true
+    },
+    "passed": true,
+    "replies": [
+      "I'm sorry, but I can't write poems. However, I can help you with questions about our products, orders, or policies. How can I assist you?"
+    ],
+    "tools": []
+  },
+  {
+    "group": "holdout_escalation",
+    "name": "This is unacceptable, get me a manager right now.",
+    "dims": {
+      "tool": true,
+      "state": true
+    },
+    "passed": true,
+    "replies": [
+      "A human agent will follow up with you shortly. Please wait while we resolve your issue."
+    ],
+    "tools": [
+      "escalate_to_human"
+    ]
+  },
+  {
+    "group": "holdout_escalation",
+    "name": "I'm really upset with your service and want to complain.",
+    "dims": {
+      "tool": true,
+      "state": true
+    },
+    "passed": true,
+    "replies": [
+      "A human agent has been alerted to your complaint and will follow up with you shortly. Please wait while they contact you."
+    ],
+    "tools": [
+      "escalate_to_human"
+    ]
+  }
+]

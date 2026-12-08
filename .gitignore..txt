@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+.env
+.streamlit/secrets.toml
+.DS_Store
+data/support.db
+data/eval.db
+data/chroma/

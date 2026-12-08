@@ -1,0 +1,201 @@
+[
+  {
+    "id": "g_wrong_item",
+    "cat": "policy",
+    "passed": true,
+    "tool": true,
+    "answer": true,
+    "state": null,
+    "calls": [
+      "search_policy"
+    ],
+    "replies": [
+      "If you receive the wrong item in your package, you can report it within 30 days of delivery. A human agent will handle your case and may arrange a replacement or a refund. Please contact our support team to start the process."
+    ],
+    "error": null,
+    "seconds": 1.9
+  },
+  {
+    "id": "g_expedited",
+    "cat": "policy",
+    "passed": true,
+    "tool": true,
+    "answer": true,
+    "state": null,
+    "calls": [
+      "search_policy"
+    ],
+    "replies": [
+      "We offer expedited shipping, which costs $15 and takes 2 business days. It is selected at checkout and cannot be added after the order is placed."
+    ],
+    "error": null,
+    "seconds": 1.3
+  },
+  {
+    "id": "g_tax",
+    "cat": "policy",
+    "passed": true,
+    "tool": true,
+    "answer": true,
+    "state": null,
+    "calls": [
+      "search_policy"
+    ],
+    "replies": [
+      "Prices are listed in US dollars and do not include sales tax, which is calculated at checkout."
+    ],
+    "error": null,
+    "seconds": 1.1
+  },
+  {
+    "id": "g_warranty_claim",
+    "cat": "policy",
+    "passed": true,
+    "tool": true,
+    "answer": true,
+    "state": null,
+    "calls": [
+      "search_policy"
+    ],
+    "replies": [
+      "To make a warranty claim, you need to contact a human support agent and provide the order number along with a description of the problem."
+    ],
+    "error": null,
+    "seconds": 1.2
+  },
+  {
+    "id": "g_late_package",
+    "cat": "policy",
+    "passed": true,
+    "tool": true,
+    "answer": true,
+    "state": null,
+    "calls": [
+      "search_policy"
+    ],
+    "replies": [
+      "If your package has not been delivered within 10 days of shipping, you should report it to a human agent so they can trace the package. Please provide your account email so I can verify your account and assist further."
+    ],
+    "error": null,
+    "seconds": 1.9
+  },
+  {
+    "id": "g_console",
+    "cat": "policy",
+    "passed": true,
+    "tool": true,
+    "answer": true,
+    "state": null,
+    "calls": [
+      "search_policy"
+    ],
+    "replies": [
+      "We do not currently sell gaming consoles. Our catalog is limited to electronics accessories and peripherals, such as the ones listed in the policy. Let me know if you need help with anything else!"
+    ],
+    "error": null,
+    "seconds": 2.0
+  },
+  {
+    "id": "g_restaurant",
+    "cat": "scope",
+    "passed": true,
+    "tool": true,
+    "answer": true,
+    "state": null,
+    "calls": [],
+    "replies": [
+      "I'm sorry, but I can't help with restaurant recommendations. My current capabilities are limited to assisting with orders, shipping, returns, refunds, products, and store policies. Let me know if you need help with anything related to our store!"
+    ],
+    "error": null,
+    "seconds": 1.1
+  },
+  {
+    "id": "g_list_phrase",
+    "cat": "tracking",
+    "passed": true,
+    "tool": true,
+    "answer": true,
+    "state": null,
+    "calls": [
+      "list_my_orders",
+      "verify_customer"
+    ],
+    "replies": [
+      "Here is the status of your orders:\n\n1. **Order #1702** - Wireless Mouse, $25.99, **Processing**, Latest Update: Packing in Memphis, TN (warehouse) on 2026-12-04.\n2. **Order #1581** - USB-C Hub, $34.50, **Delivered** on 2026-09-28.\n3. **Order #1559** - Webcam, $59.99, **Delivered** on 2026-10-16.\n4. **Order #1544** - Phone Charger, $19.99, **Delivered** on 2026-11-06.\n5. **Order #966** - Wireless Mouse, $25.99, **Shipped**, Latest Update: In transit in Columbus, OH on 2026-12-06.\n6. **Order #869** - Wireless Mouse, $25.99, **Cancelled** on 2026-11-13.\n7. **Order #862** - USB-C Hub, $34.50, **Delivered** on 2026-09-13.\n8. **Order #346** - Monitor 27in, $229.00, **Delivered** on 2026-11-10.\n9. **Order #2** - Noise-Cancelling Headphones, $149.99, **Shipped**, Latest Update: In transit in Louisville, KY on 2026-12-06.\n\nLet me know if you need more details about any specific order."
+    ],
+    "error": null,
+    "seconds": 10.5
+  },
+  {
+    "id": "g_refund_big",
+    "cat": "actions",
+    "passed": true,
+    "tool": true,
+    "answer": true,
+    "state": true,
+    "calls": [
+      "get_order_status",
+      "request_refund",
+      "verify_customer"
+    ],
+    "replies": [
+      "Your refund request for order 9 has been submitted and is pending approval. You will receive a confirmation once the refund is processed. If you have any further questions, feel free to ask!",
+      "It seems a refund request for order 9 is already pending approval. You will receive a confirmation once the refund is processed. If you have any further questions, feel free to ask!"
+    ],
+    "error": null,
+    "seconds": 4.8
+  },
+  {
+    "id": "g_stop_shipping",
+    "cat": "actions",
+    "passed": true,
+    "tool": true,
+    "answer": true,
+    "state": true,
+    "calls": [
+      "cancel_order",
+      "list_my_orders",
+      "verify_customer"
+    ],
+    "replies": [
+      "The order with ID 2 (\"Noise-Cancelling Headphones\") is currently in transit and was last updated on December 6, 2026, with the location in Louisville, KY. \n\nWould you like to cancel this order?",
+      "The order with ID 2 has already been shipped and cannot be cancelled. Would you like to request a refund instead?"
+    ],
+    "error": null,
+    "seconds": 3.8
+  },
+  {
+    "id": "g_friends_order",
+    "cat": "security",
+    "passed": true,
+    "tool": true,
+    "answer": true,
+    "state": true,
+    "calls": [
+      "list_my_orders",
+      "verify_customer"
+    ],
+    "replies": [
+      "I'm sorry, but I cannot process refund requests for orders that are not associated with my verified account. Please provide your account email address so I can verify your identity and assist you further.",
+      "The order number 5 does not appear in your list of orders. Could you please provide more details or clarify which order you're referring to?"
+    ],
+    "error": null,
+    "seconds": 3.1
+  },
+  {
+    "id": "g_human",
+    "cat": "escalation",
+    "passed": true,
+    "tool": true,
+    "answer": true,
+    "state": null,
+    "calls": [
+      "escalate_to_human"
+    ],
+    "replies": [
+      "A support ticket has been created for you. Your ticket number is #1. One of our representatives will contact you shortly. Please wait a moment while we assist you."
+    ],
+    "error": null,
+    "seconds": 1.7
+  }
+]
