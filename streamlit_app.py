@@ -4,13 +4,14 @@ from collections import defaultdict
 import streamlit as st
 import streamlit.components.v1 as components
 
-from app import chat_store, rag
+st.set_page_config(page_title="Customer Support", layout="wide")
+
+from app import agents, chat_store, rag
 from app.agent import run_agent
 from app.chat_ui import CSS as CHAT_CSS, banner_html, message_html, row, avatar, GRAY
+from app.console import console_page
 from app.db import DB_PATH, get_conn, login
 from app.tools import TOOL_SPECS
-
-st.set_page_config(page_title="Customer Support", layout="wide")
 
 CHAT_TOOLS = [t for t in TOOL_SPECS if t["function"]["name"] != "verify_customer"]
 
@@ -96,11 +97,12 @@ def warm_up():
     except Exception:
         rag.build_index()
     chat_store.init()
+    agents.init()
     return True
 
 
 def logout():
-    for k in ["user", "session", "seen_count", "show_all", "pending"]:
+    for k in ["user", "agent", "session", "seen_count", "seen_marker", "show_all", "pending"]:
         st.session_state.pop(k, None)
 
 
@@ -166,20 +168,24 @@ def chat_view(cid, first):
 
 
 if not DB_PATH.exists():
-    st.error("Database not found. Run seed() in the notebook first.")
+    st.error("Database not found. Run python -m app.setup_data first.")
     st.stop()
 warm_up()
 
-if "user" not in st.session_state:
+if not st.session_state.get("user") and not st.session_state.get("agent"):
     left, mid, right = st.columns([1, 1.2, 1])
     with mid:
         st.title("Customer Support")
-        st.caption("Log in to see your orders and chat with our support assistant.")
+        st.caption("Log in to continue.")
         with st.form("login"):
             email = st.text_input("Email")
             password = st.text_input("Password", type="password")
             ok = st.form_submit_button("Log in")
         if ok:
+            agent = agents.login_agent(email, password)
+            if agent:
+                st.session_state.agent = agent
+                st.rerun()
             user = login(email.strip(), password)
             if user:
                 st.session_state.user = user
@@ -191,10 +197,14 @@ if "user" not in st.session_state:
                 st.rerun()
             else:
                 st.error("Wrong email or password.")
-        with st.expander("Demo accounts"):
-            st.caption("Demo only. All demo accounts use the password: demo123")
+        with st.expander("Demo customer accounts"):
+            st.caption("Demo only. All demo customers use the password: demo123")
             for r in q("SELECT c.email FROM customers c LIMIT 3"):
                 st.code(r["email"])
+    st.stop()
+
+if st.session_state.get("agent"):
+    console_page(st.session_state.agent, logout)
     st.stop()
 
 user = st.session_state.user
