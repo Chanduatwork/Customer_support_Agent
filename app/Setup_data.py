@@ -6,6 +6,7 @@ def main():
     seed()
     print("policy chunks indexed:", rag.build_index())
     chat_store.init()
+    agents.init()
     print("setup complete")
 
 
